@@ -47,39 +47,44 @@ C++
 
 **Language:** C++  
 **Runtime:** 0 ms  
-**Memory:** 7.6 MB  
-**Submitted:** 2026-12-11T17:25:38.419Z  
+**Memory:** 7.9 MB  
+**Submitted:** 2026-12-11T17:29:00.341Z  
 
 ```cpp
 
 class Solution {
 public:
     bool canMakeSubsequence(string s, string t) {
-        int i = 0, j = 0;
-        int n = s.size(), m = t.size();
+        int n = s.size();
+        int m = t.size();
 
-        while (i < n && j < m) {
-            if (s[i] == t[j]) {
-                i++;
-                j++;
+        vector<vector<bool>> dp(n + 1, vector<bool>(2, false));
+
+        dp[0][0] = true;
+
+        for (int j = 0; j < m; j++) {
+            auto next = dp;
+
+            for (int i = 0; i < n; i++) {
+                if (s[i] == t[j]) {
+                    if (dp[i][0])
+                        next[i + 1][0] = true;
+
+                    if (dp[i][1])
+                        next[i + 1][1] = true;
+                }
+
+                if (dp[i][0] && s[i] != t[j]) {
+                    next[i + 1][1] = true;
+                }
             }
-            else {
-                j++;
-            }
+
+            dp = next;
         }
 
-        if (i == n) return true;
-
-        // Try replacing one character in s
-        // Match all remaining characters in order
-        for (int k = i; k < n; k++) {
-            if (k == i) continue;
-        }
-
-        return false;
+        return dp[n][0] || dp[n][1];
     }
 };
-
 
 ```
 
