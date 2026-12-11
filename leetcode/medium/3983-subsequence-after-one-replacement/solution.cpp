@@ -2,30 +2,28 @@
 class Solution {
 public:
     bool canMakeSubsequence(string s, string t) {
+        int i = 0, j = 0;
         int n = s.size(), m = t.size();
 
-        int i = 0, j = 0;
-
-        // Match characters from left to right
         while (i < n && j < m) {
             if (s[i] == t[j]) {
                 i++;
+                j++;
             }
-            j++;
+            else {
+                j++;
+            }
         }
 
         if (i == n) return true;
 
-        int k = n - 1, l = m - 1;
-
-        // Match characters from right to left
-        while (k >= 0 && l >= 0) {
-            if (s[k] == t[l]) {
-                k--;
-            }
-            l--;
+        // Try replacing one character in s
+        // Match all remaining characters in order
+        for (int k = i; k < n; k++) {
+            if (k == i) continue;
         }
 
-        return i > k;
+        return false;
     }
 };
+
