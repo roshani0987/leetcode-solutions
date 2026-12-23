@@ -49,9 +49,9 @@ Output
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0.03 s  
+**Runtime:** 0.01 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-23T15:21:55.176Z  
+**Submitted:** 2026-12-23T15:36:13.671Z  
 
 ```cpp
 #include <bits/stdc++.h>
@@ -59,31 +59,30 @@ using namespace std;
 
 int main() {
     int T;
-    cin>>T;
-    while (T--){
-        long long A,B,D;
-        cin>>A>>B>>D;
-        long long diff = abs(A-B);
-        if(D<diff){
-            cout<<0<<endl;
-        
+    cin >> T;
+
+    while (T--) {
+        long long A, B, D;
+        cin >> A >> B >> D;
+
+        long long diff = abs(A - B);
+
+        if (D < diff) {
+            cout << 0 << '\n';
         }
-        else if (D==diff){
-            cout<<diff + 1 << endl;
-        
+        else if (D == diff) {
+            cout << diff + 1 << '\n';
         }
-        else if((D-diff)%2 !=0){
-            cout<<0<<endl;
+        else if ((D - diff) % 2 == 0) {
+            cout << 2 << '\n';
         }
-        else{
-            cout<<2<<endl;
+        else {
+            cout << 0 << '\n';
         }
     }
+
     return 0;
- 
-
 }
-
 ```
 
 ---
